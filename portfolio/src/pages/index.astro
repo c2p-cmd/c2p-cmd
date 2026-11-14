@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import ControllerPane from "../components/ControllerPane.astro";
+import Intro from "../components/Intro.astro";
+import About from "../components/About.astro";
+import Work from "../components/Work.astro";
+import Education from "../components/Education.astro";
+import Projects from "../components/Projects.astro";
+import Contact from "../components/Contact.astro";
+import { person } from "../data/site";
+// Chatbot is deprecated and not rendered - see components/Chatbot.tsx
+---
+
+<Base>
+  <div class="page">
+    <ControllerPane />
+    <main>
+      <Intro />
+      <About />
+      <Work />
+      <Education />
+      <Projects />
+      <Contact />
+      <footer class="foot">© {new Date().getFullYear()} {person.name}</footer>
+    </main>
+  </div>
+</Base>

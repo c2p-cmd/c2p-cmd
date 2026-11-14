@@ -1,0 +1,49 @@
+---
+import Section from "./Section.astro";
+import { about, focus, stack } from "../data/site";
+---
+
+<Section id="about" title="About" k="A">
+  <dl class="rows">
+    {
+      about.map((row) => (
+        <div class="row">
+          <dt>{row.term}</dt>
+          <dd>
+            {row.title && <strong>{row.title}</strong>}
+            <p>{row.body}</p>
+          </dd>
+        </div>
+      ))
+    }
+    <div class="row">
+      <dt>Focus</dt>
+      <dd>
+        <ul class="plain">
+          {
+            focus.map((f) => (
+              <li>
+                <strong>{f.area}</strong> {f.detail}
+              </li>
+            ))
+          }
+        </ul>
+      </dd>
+    </div>
+    <div class="row">
+      <dt>Stack</dt>
+      <dd>
+        <ul class="plain stack">
+          {
+            stack.map((s) => (
+              <li>
+                <span class="stack-group">{s.group}</span>
+                <span>{s.items.join(", ")}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </dd>
+    </div>
+  </dl>
+</Section>

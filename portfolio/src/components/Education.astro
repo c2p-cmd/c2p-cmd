@@ -1,0 +1,55 @@
+---
+import Section from "./Section.astro";
+import { education, workshop, volunteering } from "../data/site";
+---
+
+<Section id="education" title="Education" k="X">
+  <ol class="rows">
+    {
+      education.map((edu) => (
+        <li class="row">
+          <p class="when">{edu.year}</p>
+          <div>
+            <h3>{edu.degree}</h3>
+            <p class="where">
+              {edu.uni}, {edu.location}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h3 class="sub">Workshop</h3>
+  <div class="rows">
+    <div class="row">
+      <p class="when">{workshop.duration}</p>
+      <div>
+        <h4>{workshop.title}</h4>
+        <ul class="points">
+          {workshop.points.map((point) => <li>{point}</li>)}
+          <li>
+            Covered on{" "}
+            <a href={workshop.coverage.href} target="_blank" rel="noopener noreferrer">
+              {workshop.coverage.label}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">Volunteering</h3>
+  <ul class="plain">
+    {
+      volunteering.map((v) => (
+        <li>
+          {v.title}.{" "}
+          <a href={v.certificate} target="_blank" rel="noopener noreferrer">
+            Certificate
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

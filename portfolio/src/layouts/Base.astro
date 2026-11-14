@@ -1,0 +1,84 @@
+---
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-serif/latin-500.css";
+import "../styles/global.css";
+import { person } from "../data/site";
+
+const title = `${person.name} | ${person.role}`;
+const description =
+  "Portfolio of Sharan Thakur (Sharan Deepak Thakur), an AI/ML researcher at Fraunhofer FOKUS working on 5G networks, edge ML, and Apple MLX. Explore projects, published research, and work experience.";
+const shortDescription =
+  "Portfolio of Sharan Thakur (Sharan Deepak Thakur), an AI/ML researcher at Fraunhofer FOKUS working on 5G networks, edge ML, and Apple MLX.";
+
+// Files in public/ are served under the site's base path.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const canonical = new URL(`${base}/`, Astro.site).href;
+const ogImage = new URL(`${base}/android-chrome-512x512.png`, Astro.site).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: person.name,
+  alternateName: person.fullName,
+  url: canonical,
+  jobTitle: person.role,
+  worksFor: { "@type": "Organization", name: "Fraunhofer FOKUS" },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "GISMA University of Applied Sciences",
+  },
+  email: `mailto:${person.email}`,
+  sameAs: [person.linkedin, person.github],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href={`${base}/favicon.ico`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}/site.webmanifest`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="Sharan Thakur, Sharan Deepak Thakur, AI/ML Researcher, Software Engineer, Fraunhofer FOKUS, 5G, Machine Learning"
+    />
+    <meta name="author" content={`${person.name} (${person.fullName})`} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={shortDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Google Search Console -->
+    <meta
+      name="google-site-verification"
+      content="1-IwTDYrYWXvS5glnxwC0N31vFhe7AogpP-hLTuw5pg"
+    />
+
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd)}
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

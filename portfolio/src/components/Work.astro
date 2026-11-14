@@ -1,0 +1,20 @@
+---
+import Section from "./Section.astro";
+import { work } from "../data/site";
+---
+
+<Section id="work" title="Work" k="B">
+  <ol class="rows">
+    {
+      work.map((job) => (
+        <li class="row">
+          <p class="when">{job.duration}</p>
+          <div>
+            <h3>{job.title}</h3>
+            <p class="where">{job.company}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

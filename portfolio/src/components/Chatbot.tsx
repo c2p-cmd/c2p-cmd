@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { FaPaperPlane, FaRobot, FaTimes } from "react-icons/fa";
 
-const CHATBOT_URL = import.meta.env.VITE_CHAT_URL;
+const CHATBOT_URL = import.meta.env.PUBLIC_CHAT_URL;
 
 type ChatMessage = {
   id: number;
@@ -267,7 +267,7 @@ export default function Chatbot() {
 
     try {
       if (!CHATBOT_URL) {
-        throw new Error("VITE_CHAT_URL is not configured");
+        throw new Error("PUBLIC_CHAT_URL is not configured");
       }
 
       const result = await fetch(CHATBOT_URL, {

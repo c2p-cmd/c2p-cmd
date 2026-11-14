@@ -1,0 +1,9 @@
+---
+import Section from "./Section.astro";
+import { person } from "../data/site";
+---
+
+<Section id="contact" title="Contact" k="menu">
+  <p>Interested in working together or have questions? Feel free to reach out.</p>
+  <p><a class="contact-email" href={`mailto:${person.email}`}>{person.email}</a></p>
+</Section>

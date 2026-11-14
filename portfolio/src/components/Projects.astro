@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import { projects, research } from "../data/site";
+---
+
+<Section id="projects" title="Projects" k="Y">
+  <ul class="projects">
+    {
+      projects.map((p) => (
+        <li class="project">
+          {/* Fetched and resized at build time (hosts allowed in
+              astro.config.mjs). Empty alt: the title next to it already
+              names the project, so the thumbnail is decorative. */}
+          <Image src={p.img} alt="" width={288} height={192} fit="cover" />
+          <div>
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+            <p class="tags">{p.tags.join(" · ")}</p>
+            <p class="links">
+              {p.links.map((link) => (
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              ))}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 class="sub" id="research">Research &amp; publications</h3>
+  <ol class="papers">
+    {
+      research.map((r) => (
+        <li class="paper">
+          <h4>{r.title}</h4>
+          <p class="status">{r.status}</p>
+          <p>{r.desc}</p>
+          {r.link && (
+            <p class="links">
+              <a href={r.link} target="_blank" rel="noopener noreferrer">
+                Read paper
+              </a>
+            </p>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</Section>

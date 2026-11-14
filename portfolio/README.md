@@ -1,73 +1,27 @@
-# React + TypeScript + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Source for <https://c2p-cmd.github.io/c2p-cmd/>, built with [Astro](https://astro.build).
 
-Currently, two official plugins are available:
+The page is static HTML. The only client-side JavaScript is the 3D controller
+(`src/components/controller/`), a React island that loads three.js on its own.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Commands
 
-## React Compiler
+Run these from this folder.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command        | What it does                                              |
+| -------------- | --------------------------------------------------------- |
+| `pnpm dev`     | Dev server at `http://localhost:4321/c2p-cmd/`            |
+| `pnpm build`   | Type-checks, then builds the site into `../docs`          |
+| `pnpm preview` | Serves the built site locally                             |
+| `pnpm lint`    | ESLint over `.ts`, `.tsx` and `.astro` files              |
 
-## Expanding the ESLint configuration
+GitHub Pages serves the `../docs` folder, so commit it after `pnpm build`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Where things live
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `src/data/site.ts`: all the content (work, education, projects, research).
+- `src/components/*.astro`: one component per page section.
+- `src/layouts/Base.astro`: `<head>`, SEO tags and structured data.
+- `src/styles/global.css`: design tokens and all styles.
+- `src/components/Chatbot.tsx`: deprecated, not rendered.
