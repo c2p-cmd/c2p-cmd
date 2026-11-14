@@ -7,8 +7,6 @@
   --rule: #dddad1;
   --link: #3852b4;
   --mark: #b85c0f;
-  --cap: #15171e;
-  --stage: var(--paper);
 
   --serif: "IBM Plex Serif", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
@@ -27,8 +25,6 @@
   --rule: #2c2f3a;
   --link: #a3b4f0;
   --mark: #f3be7a;
-  --cap: #262935;
-  --stage: radial-gradient(closest-side, #565b6d, #111318);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -40,9 +36,6 @@
     --rule: #2c2f3a;
     --link: #a3b4f0;
     --mark: #f3be7a;
-    --cap: #262935;
-    /* The controller model is black, so it needs a lit backdrop to be seen. */
-    --stage: radial-gradient(closest-side, #565b6d, #111318);
   }
 }
 
@@ -116,15 +109,11 @@ strong {
   position: sticky;
   top: 0;
   height: 100dvh;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  place-items: center;
   border-right: 1px solid var(--rule);
-}
-
-.pane-canvas {
-  flex: 1;
-  min-height: 0;
-  background: var(--stage);
+  /* Size of one pixel-art pixel. Whole numbers keep the edges crisp. */
+  --px: 3px;
 }
 
 main {
@@ -132,71 +121,166 @@ main {
   padding: 5.5rem clamp(1.5rem, 5vw, 4.5rem) 3rem;
 }
 
-/* ---------- Controller legend ---------- */
+/* ---------- Pixel-art desk ----------
+   Drawn on a 128 x 106 grid in components/DeskPane.astro. Every size here is
+   a multiple of --px so the HTML on the screen lines up with the drawing. */
 
-.legend {
-  padding: 1.25rem clamp(1.25rem, 3vw, 2.5rem) 1.75rem;
-  border-top: 1px solid var(--rule);
-}
-
-.legend-hint {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin-bottom: 0.9rem;
-}
-
-/* ---------- Model stage ---------- */
-
-.stage {
+.desk {
   position: relative;
+  width: calc(128 * var(--px));
+  height: calc(106 * var(--px));
+}
+
+.desk-art {
+  display: block;
+  width: 100%;
   height: 100%;
 }
 
-/* TEMPORARY: model picker for choosing the final 3D model. Remove with the
-   picker markup in controller/HeroScene.tsx. */
-.model-picker {
+.desk-art .alu { fill: #c6c9cf; }
+.desk-art .alu-light { fill: #e6e8ec; }
+.desk-art .alu-dark { fill: #8d919a; }
+.desk-art .bezel { fill: #17181c; }
+.desk-art .screen { fill: #0e1118; }
+.desk-art .port,
+.desk-art .key { fill: #2a2c33; }
+.desk-art .shadow { fill: var(--ink); opacity: 0.12; }
+.desk-art .led {
+  fill: #5a5d66;
+  animation: led-on 1ms linear 0.25s forwards;
+}
+
+.desk > .screen {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
-  z-index: 2;
+  left: calc(14 * var(--px));
+  top: calc(6 * var(--px));
+  width: calc(100 * var(--px));
+  height: calc(58 * var(--px));
+  overflow: hidden;
+  color: #dfe2e8;
+  font-family: "Silkscreen", var(--mono);
+}
+
+/* Boot sequence, about 1.6s: dark screen, icon and bar appear, the bar fills
+   in ten steps, then the menu replaces them. Changes are instant on purpose,
+   like a screen switching, so the timing does all the work. */
+.screen-boot {
+  position: absolute;
+  inset: 0;
   display: grid;
-  gap: 0.4rem;
-  padding: 0.6rem 0.7rem;
-  border: 1px dashed var(--muted);
-  border-radius: 8px;
-  background: var(--paper);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--muted);
+  place-content: center;
+  justify-items: center;
+  gap: calc(5 * var(--px));
+  pointer-events: none;
+  animation: boot-done 1ms linear 1.6s forwards;
 }
 
-.model-picker-row {
-  display: flex;
-  gap: 0.35rem;
+.boot-icon {
+  width: calc(18 * var(--px));
+  height: calc(18 * var(--px));
+  animation: boot-appear 1ms linear 0.25s both;
 }
 
-.model-picker button {
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
+.boot-bar {
+  width: calc(42 * var(--px));
+  height: calc(5 * var(--px));
+  border: var(--px) solid currentColor;
+  animation: boot-appear 1ms linear 0.25s both;
 }
 
-.model-picker button[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+.boot-fill {
+  height: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: boot-fill 1s steps(10, end) 0.4s forwards;
 }
 
-.model-picker label {
+.screen-nav {
+  position: absolute;
+  inset: 0;
+  padding: calc(2 * var(--px)) calc(3 * var(--px));
+  animation: screen-on 1ms linear 1.6s both;
+}
+
+.screen-nav a {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  cursor: pointer;
+  height: calc(9 * var(--px));
+  padding: 0 calc(2 * var(--px));
+  color: inherit;
+  font-size: calc(5 * var(--px));
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* The cursor: takes its space on every row, shows only on the current one. */
+.screen-nav a::before {
+  content: ">";
+  width: calc(7 * var(--px));
+  opacity: 0;
+}
+
+.screen-nav a:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.screen-nav a:focus-visible {
+  outline: var(--px) solid #f3be7a;
+  outline-offset: calc(-1 * var(--px));
+  border-radius: 0;
+}
+
+/* Set by the scroll script on the link for the section being read. */
+.screen-nav a[aria-current] {
+  background: #f3be7a;
+  color: #15171e;
+}
+
+.screen-nav a[aria-current]::before {
+  opacity: 1;
+}
+
+/* The menu uses visibility so its links cannot be focused during boot. The
+   boot layer uses opacity, because a child with its own visibility would
+   stay visible inside a hidden parent. */
+@keyframes screen-on {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+@keyframes boot-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes boot-done {
+  to { opacity: 0; }
+}
+
+@keyframes boot-fill {
+  to { transform: scaleX(1); }
+}
+
+@keyframes led-on {
+  to { fill: #ffffff; }
+}
+
+/* Reduced motion: no boot sequence, the menu is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  .screen-boot {
+    display: none;
+  }
+
+  .screen-nav {
+    animation: none;
+  }
+
+  .desk-art .led {
+    animation: none;
+    fill: #ffffff;
+  }
 }
 
 /* ---------- Theme toggle ----------
@@ -326,46 +410,6 @@ main {
   }
 }
 
-.legend ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.5rem;
-}
-
-.legend a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-}
-
-.legend a:hover {
-  text-decoration: underline;
-}
-
-.glyph {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: var(--cap);
-  color: #f2f2f2;
-  font-family: var(--sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.glyph-A { color: #7fd957; }
-.glyph-B { color: #ff6b5e; }
-.glyph-X { color: #5fb0ff; }
-.glyph-Y { color: #ffd23f; }
-
 /* ---------- Intro ---------- */
 
 .intro {
@@ -425,24 +469,12 @@ section {
   border-top: 1px solid var(--ink);
 }
 
-.sec-head {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-}
-
-.sec-head .glyph {
-  width: 1.75rem;
-  height: 1.75rem;
-  font-size: 0.9rem;
-}
-
 h2 {
   font-family: var(--serif);
   font-weight: 500;
   font-size: 1.75rem;
   line-height: 1.2;
+  margin-bottom: 2rem;
 }
 
 h3,
@@ -640,6 +672,14 @@ section p.status {
   overflow-wrap: anywhere;
 }
 
+.foot p + p {
+  margin-top: 0.5rem;
+}
+
+.foot a {
+  color: inherit;
+}
+
 .foot {
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule);
@@ -648,7 +688,7 @@ section p.status {
   color: var(--muted);
 }
 
-/* ---------- Narrow screens: controller on top, content below ---------- */
+/* ---------- Narrow screens: desk on top, content below ---------- */
 
 @media (max-width: 1024px) {
   .page {
@@ -659,14 +699,11 @@ section p.status {
     /* Still the anchor for the theme toggle. */
     position: relative;
     height: auto;
+    padding: 4.5rem 1rem 2.5rem;
     border-right: 0;
     border-bottom: 1px solid var(--rule);
-  }
-
-  .pane-canvas {
-    flex: none;
-    height: 36vh;
-    min-height: 240px;
+    /* Shrink the desk to fit a phone, which costs the whole-pixel sizing. */
+    --px: min(3px, calc((100vw - 2rem) / 128));
   }
 
   main {

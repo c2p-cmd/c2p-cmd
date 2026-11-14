@@ -1,19 +1,12 @@
 ---
-import Glyph from "./Glyph.astro";
-import type { ButtonKey } from "../data/site";
-
 interface Props {
   id: string;
   title: string;
-  k?: ButtonKey;
 }
-const { id, title, k } = Astro.props;
+const { id, title } = Astro.props;
 ---
 
 <section id={id} aria-labelledby={`${id}-title`}>
-  <header class="sec-head">
-    {k && <Glyph k={k} />}
-    <h2 id={`${id}-title`}>{title}</h2>
-  </header>
+  <h2 id={`${id}-title`}>{title}</h2>
   <slot />
 </section>

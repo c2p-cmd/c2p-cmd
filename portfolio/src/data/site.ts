@@ -9,15 +9,15 @@ export const person = {
   linkedin: "https://linkedin.com/in/sharan-thakur-a4a0861b5",
 };
 
-export type ButtonKey = "A" | "B" | "X" | "Y" | "menu";
-
-// Mirrors the click targets on the 3D controller (see controller/Controller.tsx).
-export const nav: { key: ButtonKey; label: string; id: string }[] = [
-  { key: "A", label: "About", id: "about" },
-  { key: "B", label: "Work", id: "work" },
-  { key: "X", label: "Education", id: "education" },
-  { key: "Y", label: "Projects", id: "projects" },
-  { key: "menu", label: "Contact", id: "contact" },
+// The menu shown on the pixel-art display (see components/DeskPane.astro).
+// Each id is an element on the page; six rows is all the screen has room for.
+export const nav: { label: string; id: string }[] = [
+  { label: "Intro", id: "intro" },
+  { label: "About", id: "about" },
+  { label: "Work", id: "work" },
+  { label: "Education", id: "education" },
+  { label: "Projects", id: "projects" },
+  { label: "Contact", id: "contact" },
 ];
 
 export const about: { term: string; title?: string; body: string }[] = [
@@ -34,13 +34,13 @@ export const about: { term: string; title?: string; body: string }[] = [
   {
     term: "Off hours",
     title: "Gaming & Tech",
-    body: "When I'm not at a hackathon, you can usually find me reading manga, exploring the Apple ecosystem, or gaming on my ROG Ally.",
+    body: "When I'm not at a tech-event, you can usually find me gaming.",
   },
 ];
 
 export const focus: { area: string; detail: string }[] = [
-  { area: "ML Systems", detail: "Edge deployment, CV, and Apple MLX." },
-  { area: "Networks", detail: "5G, SDR, and GNU Radio." },
+  { area: "ML Systems", detail: "Edge deployment, Local AI." },
+  { area: "Networks", detail: "Open Source 5G software stacks." },
   { area: "Mobile", detail: "Native iOS & SwiftUI." },
 ];
 
