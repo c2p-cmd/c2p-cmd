@@ -1,69 +1,12 @@
 ---
-// A pixel-art desk, front view: display, Mac Studio and keyboard. The display
-// is the site menu. It boots on first render, then lists the sections and
-// marks the one currently on screen.
+// The side pane: a pixel-art desk whose display is the site menu.
 //
-// Everything is drawn on a 128 x 106 grid. One grid unit is `--px` CSS pixels
-// (see global.css), so the SVG and the HTML laid over the screen stay aligned.
+// The desk is a Remotion scene (components/desk/) played at 12 frames a
+// second by a React island. Until that loads, and for visitors without
+// JavaScript, the same drawing is shown as static HTML.
+import DeskPlayer from "./desk/DeskPlayer";
+import DeskArt from "./desk/DeskArt";
 import { nav } from "../data/site";
-
-type Rect = [x: number, y: number, w: number, h: number, cls: string];
-
-/** A rectangle with its four corner pixels knocked off. */
-const rounded = (x: number, y: number, w: number, h: number, cls: string): Rect[] => [
-  [x + 1, y, w - 2, h, cls],
-  [x, y + 1, w, h - 2, cls],
-];
-
-const hardware: Rect[] = [
-  // Display: aluminium rim, black bezel, screen.
-  ...rounded(11, 3, 106, 64, "alu"),
-  [12, 66, 104, 1, "alu-dark"],
-  [12, 4, 104, 62, "bezel"],
-  [14, 6, 100, 58, "screen"],
-  // Stand: neck and foot.
-  [58, 67, 12, 16, "alu"],
-  [58, 67, 2, 16, "alu-light"],
-  [68, 67, 2, 16, "alu-dark"],
-  ...rounded(42, 83, 44, 4, "alu"),
-  [43, 83, 42, 1, "alu-light"],
-  [43, 86, 42, 1, "alu-dark"],
-  // Mac Studio: two ports, a card slot and the power light.
-  ...rounded(92, 73, 28, 14, "alu"),
-  [93, 73, 26, 1, "alu-light"],
-  [93, 86, 26, 1, "alu-dark"],
-  [96, 80, 3, 1, "port"],
-  [101, 80, 3, 1, "port"],
-  [106, 80, 6, 1, "port"],
-  [115, 80, 1, 1, "led"],
-  // Shadow under the display foot and the computer.
-  [38, 87, 86, 1, "shadow"],
-  // Keyboard body.
-  ...rounded(14, 93, 100, 10, "alu"),
-  [15, 102, 98, 1, "alu-dark"],
-  [16, 103, 96, 1, "shadow"],
-];
-
-// Keys: a 16-key main block, a 3-key navigation block and a 4-key number pad,
-// in three rows. The bottom row of the main block has a space bar.
-const KEY = 3;
-const STEP = KEY + 1;
-const blocks = [
-  { x: 16, count: 16 },
-  { x: 82, count: 3 },
-  { x: 96, count: 4 },
-];
-const keys: Rect[] = [];
-[94, 97, 100].forEach((y, row) => {
-  for (const block of blocks) {
-    for (let i = 0; i < block.count; i++) {
-      const isMain = block.count === 16;
-      if (isMain && row === 2 && i > 4 && i < 11) continue; // under the space bar
-      const spaceBar = isMain && row === 2 && i === 4;
-      keys.push([block.x + i * STEP, y, spaceBar ? 7 * STEP - 1 : KEY, 2, "key"]);
-    }
-  }
-});
 ---
 
 <aside class="pane">
@@ -81,33 +24,29 @@ const keys: Rect[] = [];
     <span class="theme-label"><span><span class="theme-text"></span></span></span>
   </button>
 
-  <div class="desk">
-    <svg class="desk-art" viewBox="0 0 128 106" shape-rendering="crispEdges" aria-hidden="true">
-      {[...hardware, ...keys].map(([x, y, w, h, cls]) => <rect x={x} y={y} width={w} height={h} class={cls} />)}
-    </svg>
-
-    <div class="screen">
-      <!-- Boot screen: an icon and a progress bar, no words. Pure CSS, so it
-           runs once per page load and is skipped when motion is reduced. -->
-      <div class="screen-boot" aria-hidden="true">
-        <svg class="boot-icon" viewBox="0 0 9 9" shape-rendering="crispEdges">
-          <path d="M2 1h1v3H2zM6 1h1v3H6zM1 5h1v1H1zM7 5h1v1H7zM2 6h1v1H2zM6 6h1v1H6zM3 7h3v1H3z" fill="currentColor"></path>
-        </svg>
-        <div class="boot-bar"><div class="boot-fill"></div></div>
+  <div class="desk-slot">
+    <DeskPlayer client:only="react" items={nav}>
+      <!-- Shown until the player loads: the desk with its screen still dark.
+           Without JavaScript the menu is drawn straight onto the screen. -->
+      <div slot="fallback" class="desk">
+        <DeskArt />
+        <noscript>
+          <div class="screen">
+            <nav class="screen-nav" aria-label="Sections">
+              <ol>
+                {
+                  nav.map((item) => (
+                    <li>
+                      <a href={`#${item.id}`}>{item.label}</a>
+                    </li>
+                  ))
+                }
+              </ol>
+            </nav>
+          </div>
+        </noscript>
       </div>
-
-      <nav class="screen-nav" aria-label="Sections">
-        <ol>
-          {
-            nav.map((item) => (
-              <li>
-                <a href={`#${item.id}`}>{item.label}</a>
-              </li>
-            ))
-          }
-        </ol>
-      </nav>
-    </div>
+    </DeskPlayer>
   </div>
 </aside>
 
@@ -141,46 +80,4 @@ const keys: Rect[] = [];
     render();
     button.hidden = false;
   }
-
-  // Scroll highlight: mark the screen's link for the section being read.
-  const links = [
-    ...document.querySelectorAll<HTMLAnchorElement>(".screen-nav a"),
-  ];
-  const sections = links.map((link) =>
-    document.getElementById(link.hash.slice(1)),
-  );
-
-  const highlight = () => {
-    // A section becomes current once its top passes a line a third of the
-    // way down the viewport.
-    const line = innerHeight * 0.35;
-    let current = 0;
-    sections.forEach((section, i) => {
-      if (section && section.getBoundingClientRect().top <= line) current = i;
-    });
-    // The last section is too short to reach that line, so the bottom of
-    // the page counts as being in it.
-    const atBottom =
-      innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-    if (atBottom) current = links.length - 1;
-
-    links.forEach((link, i) => {
-      if (i === current) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  };
-
-  let queued = false;
-  const onScroll = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      highlight();
-    });
-  };
-
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
-  highlight();
 </script>

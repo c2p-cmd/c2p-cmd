@@ -122,8 +122,16 @@ main {
 }
 
 /* ---------- Pixel-art desk ----------
-   Drawn on a 128 x 106 grid in components/DeskPane.astro. Every size here is
-   a multiple of --px so the HTML on the screen lines up with the drawing. */
+   Drawn on a 128 x 106 grid (components/desk/art.ts). Every size here is a
+   multiple of --px so the HTML on the screen lines up with the drawing.
+   All motion comes from the Remotion scene in components/desk/DeskScene.tsx,
+   which re-renders this markup 12 times a second; nothing here animates. */
+
+/* Reserves the desk's space so the page does not jump when the player loads. */
+.desk-slot {
+  width: calc(128 * var(--px));
+  aspect-ratio: 128 / 106;
+}
 
 .desk {
   position: relative;
@@ -145,12 +153,22 @@ main {
 .desk-art .port,
 .desk-art .key { fill: #2a2c33; }
 .desk-art .shadow { fill: var(--ink); opacity: 0.12; }
-.desk-art .led {
-  fill: #5a5d66;
-  animation: led-on 1ms linear 0.25s forwards;
-}
+/* Off until the scene lights them. */
+.desk-art .led { fill: #5a5d66; }
+.desk-art .guide { fill: #5b5f6b; }
+/* Controller and trackpad. */
+.desk-art .pad { fill: #2b2d34; }
+.desk-art .pad-light { fill: #454852; }
+.desk-art .pad-detail { fill: #5b5f6b; }
+.desk-art .btn-a { fill: #7fd957; }
+.desk-art .btn-b { fill: #ff6b5e; }
+.desk-art .btn-x { fill: #5fb0ff; }
+.desk-art .btn-y { fill: #ffd23f; }
+.desk-art .glass { fill: #34363d; }
+.desk-art .glass-light { fill: #4d505a; }
 
-.desk > .screen {
+/* The HTML laid over the screen (the drawing has a rect of the same class). */
+.desk div.screen {
   position: absolute;
   left: calc(14 * var(--px));
   top: calc(6 * var(--px));
@@ -161,9 +179,16 @@ main {
   font-family: "Silkscreen", var(--mono);
 }
 
-/* Boot sequence, about 1.6s: dark screen, icon and bar appear, the bar fills
-   in ten steps, then the menu replaces them. Changes are instant on purpose,
-   like a screen switching, so the timing does all the work. */
+/* Power-on: a band that grows from the middle of the screen. */
+.screen-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #232a3b;
+}
+
 .screen-boot {
   position: absolute;
   inset: 0;
@@ -171,55 +196,42 @@ main {
   place-content: center;
   justify-items: center;
   gap: calc(5 * var(--px));
-  pointer-events: none;
-  animation: boot-done 1ms linear 1.6s forwards;
 }
 
 .boot-icon {
   width: calc(18 * var(--px));
   height: calc(18 * var(--px));
-  animation: boot-appear 1ms linear 0.25s both;
 }
 
 .boot-bar {
   width: calc(42 * var(--px));
   height: calc(5 * var(--px));
   border: var(--px) solid currentColor;
-  animation: boot-appear 1ms linear 0.25s both;
 }
 
 .boot-fill {
   height: 100%;
   background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: boot-fill 1s steps(10, end) 0.4s forwards;
 }
 
 .screen-nav {
   position: absolute;
   inset: 0;
   padding: calc(2 * var(--px)) calc(3 * var(--px));
-  animation: screen-on 1ms linear 1.6s both;
 }
 
 .screen-nav a {
+  position: relative;
   display: flex;
   align-items: center;
   height: calc(9 * var(--px));
-  padding: 0 calc(2 * var(--px));
+  /* Room on the left for the cursor. */
+  padding: 0 calc(2 * var(--px)) 0 calc(9 * var(--px));
   color: inherit;
   font-size: calc(5 * var(--px));
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
-}
-
-/* The cursor: takes its space on every row, shows only on the current one. */
-.screen-nav a::before {
-  content: ">";
-  width: calc(7 * var(--px));
-  opacity: 0;
 }
 
 .screen-nav a:hover {
@@ -232,55 +244,24 @@ main {
   border-radius: 0;
 }
 
-/* Set by the scroll script on the link for the section being read. */
-.screen-nav a[aria-current] {
+/* The highlight bar with its ">" cursor. The scene moves it between rows. */
+.screen-cursor {
+  position: absolute;
+  left: calc(3 * var(--px));
+  right: calc(3 * var(--px));
+  display: flex;
+  align-items: center;
+  height: calc(9 * var(--px));
+  padding-left: calc(2 * var(--px));
   background: #f3be7a;
   color: #15171e;
+  font-size: calc(5 * var(--px));
+  line-height: 1;
 }
 
-.screen-nav a[aria-current]::before {
-  opacity: 1;
-}
-
-/* The menu uses visibility so its links cannot be focused during boot. The
-   boot layer uses opacity, because a child with its own visibility would
-   stay visible inside a hidden parent. */
-@keyframes screen-on {
-  from { visibility: hidden; }
-  to { visibility: visible; }
-}
-
-@keyframes boot-appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes boot-done {
-  to { opacity: 0; }
-}
-
-@keyframes boot-fill {
-  to { transform: scaleX(1); }
-}
-
-@keyframes led-on {
-  to { fill: #ffffff; }
-}
-
-/* Reduced motion: no boot sequence, the menu is simply there. */
-@media (prefers-reduced-motion: reduce) {
-  .screen-boot {
-    display: none;
-  }
-
-  .screen-nav {
-    animation: none;
-  }
-
-  .desk-art .led {
-    animation: none;
-    fill: #ffffff;
-  }
+/* The current row, once the bar has arrived under it. */
+.screen-nav a.is-lit {
+  color: #15171e;
 }
 
 /* ---------- Theme toggle ----------

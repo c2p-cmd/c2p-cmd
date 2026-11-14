@@ -2,11 +2,15 @@
 
 Source for <https://c2p-cmd.github.io/c2p-cmd/>, built with [Astro](https://astro.build).
 
-The page is static HTML. The pixel-art desk in the side pane is an inline SVG
-with CSS on top; its display boots once per page load, then works as the site
-menu. The only client-side JavaScript is a small script in
-`src/components/DeskPane.astro` for the theme toggle and for highlighting the
-current section on the display as the page scrolls.
+The page content is static HTML. The pixel-art desk in the side pane is a
+[Remotion](https://www.remotion.dev/) scene (`src/components/desk/`) played at
+12 frames a second by a React island: its display boots once per page load,
+then works as the site menu and highlights the section being read. Until the
+island loads, and without JavaScript, the same drawing is served as static
+HTML with the menu on it.
+
+Remotion is free for individuals and small teams; larger companies need a
+licence. See <https://www.remotion.dev/license>.
 
 ## Commands
 
@@ -25,9 +29,10 @@ The build downloads the project thumbnails, so it needs network access.
 ## Where things live
 
 - `src/data/site.ts`: all the content (menu, work, education, projects, research).
-- `src/components/DeskPane.astro`: the pixel-art desk, boot screen and menu.
+- `src/components/DeskPane.astro`: the side pane and theme toggle.
+- `src/components/desk/`: the desk drawing (`art.ts`), the 12 fps scene
+  (`DeskScene.tsx`) and the player with the scroll highlight (`DeskPlayer.tsx`).
 - `src/components/*.astro`: one component per page section.
 - `src/layouts/Base.astro`: `<head>`, SEO tags and structured data.
 - `src/styles/global.css`: design tokens and all styles.
-- `src/components/Chatbot.tsx`: deprecated, not rendered. It is the only reason
-  React is still installed.
+- `src/components/Chatbot.tsx`: deprecated, not rendered.
