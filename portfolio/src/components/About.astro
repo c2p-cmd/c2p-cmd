@@ -12,6 +12,13 @@ import { about, focus, stack } from "../data/site";
           <dd>
             {row.title && <strong>{row.title}</strong>}
             <p>{row.body}</p>
+            {row.link && (
+              <p class="links">
+                <a href={row.link.href} target="_blank" rel="noopener noreferrer">
+                  {row.link.label}
+                </a>
+              </p>
+            )}
           </dd>
         </div>
       ))

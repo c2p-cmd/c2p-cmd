@@ -1,4 +1,5 @@
 // All page content lives here. Components only lay it out.
+import pi5Cluster from "../assets/pi5-cluster.jpg";
 
 export const person = {
   name: "Sharan Thakur",
@@ -20,16 +21,17 @@ export const nav: { label: string; id: string }[] = [
   { label: "Contact", id: "contact" },
 ];
 
-export const about: { term: string; title?: string; body: string }[] = [
+export const about: {
+  term: string;
+  title?: string;
+  body: string;
+  link?: { label: string; href: string };
+}[] = [
   {
     term: "Now",
-    title: "AI/ML Researcher @ Fraunhofer FOKUS",
-    body: "Working in the Software-based Networks (NGNI) unit, focusing on applying machine learning to next-generation network infrastructures.",
-  },
-  {
-    term: "Studying",
-    title: "Master's in Computer Science",
-    body: "Pursuing an MEng at GISMA University of Applied Sciences.",
+    title: "Research Scientist & PhD Student @ TU Berlin",
+    body: "Pursuing a PhD and researching AI for the management and orchestration of open source 5G/6G networks at Technische Universität Berlin.",
+    link: { label: "AI4Open6GNet", href: "https://www.ai4open6gnet.org/" },
   },
   {
     term: "Off hours",
@@ -57,9 +59,14 @@ export const stack: { group: string; items: string[] }[] = [
 
 export const work: { company: string; title: string; duration: string }[] = [
   {
+    company: "Technische Universität Berlin",
+    title: "Research Scientist",
+    duration: "Nov 2026 – Present",
+  },
+  {
     company: "Fraunhofer FOKUS",
     title: "Working Student AI/ML Researcher for Next Generation Networks (5G)",
-    duration: "Feb 2025 – Present",
+    duration: "Feb 2025 – Oct 2026",
   },
   {
     company: "KIDA Studios Pvt Ltd",
@@ -80,9 +87,15 @@ export const education: {
   year: string;
 }[] = [
   {
+    uni: "Technische Universität Berlin",
+    degree: "PhD",
+    year: "2026 – Present",
+    location: "Germany",
+  },
+  {
     uni: "GISMA University of Applied Sciences",
     degree: "MEng in Computer Science",
-    year: "2024 – Present",
+    year: "2024 – 2026",
     location: "Germany",
   },
   {
@@ -126,10 +139,23 @@ export interface Project {
   desc: string;
   tags: string[];
   links: { label: string; href: string }[];
-  img: string;
+  img: string | ImageMetadata;
 }
 
 export const projects: Project[] = [
+  {
+    title: "Private 5G on a Raspberry Pi 5 Cluster",
+    desc: "A full-stack private 5G network running entirely on a cluster of Raspberry Pi 5s, demonstrated live at the Berlin 6G Conference, with calls over Kamailio, Grafana and Prometheus monitoring, and K-Means profiling of user traffic.",
+    tags: ["5G", "srsRAN", "Open5GS", "Raspberry Pi"],
+    links: [
+      {
+        label: "Write-up",
+        href: "https://www.open6gnet.org/2026/09/full-stack-private-5g-on-a-cluster-of-raspberry-pi-5-devices-we-did-it-live/",
+      },
+      { label: "Demo video", href: "https://tubcloud.tu-berlin.de/s/xEZNzRyNb587cwn" },
+    ],
+    img: pi5Cluster,
+  },
   {
     title: "Agentic AI Debate Simulator",
     desc: "Multi-agent orchestration system with tool use for simulating debates",

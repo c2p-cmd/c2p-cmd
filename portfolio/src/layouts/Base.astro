@@ -11,9 +11,9 @@ import { person } from "../data/site";
 
 const title = `${person.name} | ${person.role}`;
 const description =
-  "Portfolio of Sharan Thakur (Sharan Deepak Thakur), an AI/ML researcher at Fraunhofer FOKUS working on 5G networks, edge ML, and Apple MLX. Explore projects, published research, and work experience.";
+  "Portfolio of Sharan Thakur (Sharan Deepak Thakur), a research scientist at TU Berlin working on AI for open source 5G/6G networks, edge ML, and Apple MLX. Explore projects, published research, and work experience.";
 const shortDescription =
-  "Portfolio of Sharan Thakur (Sharan Deepak Thakur), an AI/ML researcher at Fraunhofer FOKUS working on 5G networks, edge ML, and Apple MLX.";
+  "Portfolio of Sharan Thakur (Sharan Deepak Thakur), a research scientist at TU Berlin working on AI for open source 5G/6G networks, edge ML, and Apple MLX.";
 
 // Files in public/ are served under the site's base path.
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -27,7 +27,7 @@ const jsonLd = {
   alternateName: person.fullName,
   url: canonical,
   jobTitle: person.role,
-  worksFor: { "@type": "Organization", name: "Fraunhofer FOKUS" },
+  worksFor: { "@type": "Organization", name: "Technische Universität Berlin" },
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "GISMA University of Applied Sciences",
@@ -52,7 +52,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta
       name="keywords"
-      content="Sharan Thakur, Sharan Deepak Thakur, AI/ML Researcher, Software Engineer, Fraunhofer FOKUS, 5G, Machine Learning"
+      content="Sharan Thakur, Sharan Deepak Thakur, AI/ML Researcher, Software Engineer, TU Berlin, 5G, Machine Learning"
     />
     <meta name="author" content={`${person.name} (${person.fullName})`} />
     <link rel="canonical" href={canonical} />

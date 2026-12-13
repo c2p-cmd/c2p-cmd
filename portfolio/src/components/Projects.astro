@@ -12,7 +12,7 @@ import { projects, research } from "../data/site";
           {/* Fetched and resized at build time (hosts allowed in
               astro.config.mjs). Empty alt: the title next to it already
               names the project, so the thumbnail is decorative. */}
-          <Image src={p.img} alt="" width={288} height={192} fit="cover" />
+          <Image src={p.img as ImageMetadata} alt="" width={288} height={192} fit="cover" />
           <div>
             <h3>{p.title}</h3>
             <p>{p.desc}</p>
