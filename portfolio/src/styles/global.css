@@ -602,6 +602,33 @@ section p {
   content: " \2197";
 }
 
+.short {
+  margin-top: 0.5rem;
+}
+
+.short summary {
+  width: fit-content;
+  color: var(--link);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Without a box the lazy iframe never loads, so YouTube is not contacted
+   until the short is opened. */
+.short:not([open]) iframe {
+  display: none;
+}
+
+.short iframe {
+  display: block;
+  width: 100%;
+  max-width: 18rem;
+  aspect-ratio: 9 / 16;
+  margin-top: 0.75rem;
+  border: 0;
+  border-radius: 6px;
+}
+
 /* ---------- Papers: a numbered reference list ---------- */
 
 .papers {

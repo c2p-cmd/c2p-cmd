@@ -24,6 +24,19 @@ import { projects, research } from "../data/site";
                 </a>
               ))}
             </p>
+            {/* YouTube is only contacted once opened; see .short in global.css. */}
+            {p.short && (
+              <details class="short">
+                <summary>Watch the short: {p.short.title}</summary>
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${p.short.id}`}
+                  title={p.short.title}
+                  loading="lazy"
+                  allow="encrypted-media; fullscreen; picture-in-picture"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                />
+              </details>
+            )}
           </div>
         </li>
       ))

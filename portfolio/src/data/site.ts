@@ -140,6 +140,8 @@ export interface Project {
   tags: string[];
   links: { label: string; href: string }[];
   img: string | ImageMetadata;
+  /** YouTube Short, embedded under the links. */
+  short?: { id: string; title: string };
 }
 
 export const projects: Project[] = [
@@ -177,13 +179,15 @@ export const projects: Project[] = [
   },
   {
     title: "Image Generative Models with MLX",
-    desc: "Trained and deployed Image Generative models on Apple Silicone",
-    tags: ["On-Device Inference", "GenAI"],
+    desc: "GANs, VAEs and UniGen, a 25M-parameter flow-matching model that draws doodles, photos, digits and clothing, and can mix two classes, such as a cat and a bird. UniGen runs on iPhone, Mac and an AMD KRIA KR260 FPGA board.",
+    tags: ["On-Device Inference", "GenAI", "MLX", "FPGA"],
     links: [
       { label: "Source", href: "https://github.com/c2p-cmd/all_about_gans" },
-      { label: "Demo video", href: "https://www.youtube.com/watch?v=-rIP5dT_nKY" },
+      { label: "Weights", href: "https://huggingface.co/c2p-cmd/unigen" },
+      { label: "Demo video", href: "https://www.youtube.com/watch?v=4-lVHswQO2E" },
     ],
     img: "https://raw.githubusercontent.com/c2p-cmd/all_about_gans/master/screenshots/thumbnail.png",
+    short: { id: "oZJCriBDwE8", title: "I asked my AI for a cat-bird 144 times" },
   },
   {
     title: "Lookout Dual Camera Recorder",
