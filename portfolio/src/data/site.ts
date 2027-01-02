@@ -99,7 +99,7 @@ export const education: {
     location: "Germany",
   },
   {
-    uni: "Dr. D.Y. Patil Institue of Technology",
+    uni: "Dr. D.Y. Patil Institute of Technology",
     degree: "BE in Computer Engineering",
     year: "2019 – 2023",
     location: "India",
