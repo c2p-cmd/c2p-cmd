@@ -178,6 +178,20 @@ export const projects: Project[] = [
     img: "https://raw.githubusercontent.com/c2p-cmd/scroll_cast/master/thumbnail.png",
   },
   {
+    title: "Squirrel Finder",
+    desc: "An arcade game that small AI decision models play by themselves, dodging ghosts to reach a penguin. Some run entirely in the browser, and I benchmarked seven of them against random moves. You can also play it yourself.",
+    tags: ["WebGPU", "Three.js", "On-Device Inference", "Swift"],
+    links: [
+      { label: "Live demo", href: "https://c2p-cmd.github.io/penguin_finder_ai/" },
+      { label: "Source", href: "https://github.com/c2p-cmd/penguin_finder_ai" },
+    ],
+    img: "https://raw.githubusercontent.com/c2p-cmd/penguin_finder_ai/main/docs/hero-bg.jpg",
+    short: {
+      id: "mDqTMibFLgs",
+      title: "7 AIs played my game. 3 lost to random button mashing",
+    },
+  },
+  {
     title: "Image Generative Models with MLX",
     desc: "GANs, VAEs and UniGen, a 25M-parameter flow-matching model that draws doodles, photos, digits and clothing, and can mix two classes, such as a cat and a bird. UniGen runs on iPhone, Mac and an AMD KRIA KR260 FPGA board.",
     tags: ["On-Device Inference", "GenAI", "MLX", "FPGA"],
