@@ -184,6 +184,7 @@ export const projects: Project[] = [
     links: [
       { label: "Live demo", href: "https://c2p-cmd.github.io/penguin_finder_ai/" },
       { label: "Source", href: "https://github.com/c2p-cmd/penguin_finder_ai" },
+      { label: "Demo video", href: "https://www.youtube.com/watch?v=SyMvnFjoqfw" },
     ],
     img: "https://raw.githubusercontent.com/c2p-cmd/penguin_finder_ai/main/docs/hero-bg.jpg",
     short: {
